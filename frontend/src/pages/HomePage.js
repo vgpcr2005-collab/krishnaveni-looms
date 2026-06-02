@@ -33,14 +33,12 @@ export const HomePage = () => {
     <div className="home-page">
       {/* Hero Banner */}
       <section className="hero-banner">
-        <div className="hero-content">
-          <h1>Krishnaveni Looms</h1>
-          <p>Premium Traditional Sarees for Every Occasion</p>
-          <button onClick={() => navigate('/products')} className="hero-btn">
-            Explore Collection
-          </button>
-        </div>
-      </section>
+     <img 
+      src="/images/banner.png" 
+      alt="Krishnaveni Looms Banner" 
+      className="banner-img" 
+     />
+     </section>
 
       {/* Categories */}
       <section className="categories-section">

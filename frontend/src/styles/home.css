@@ -4,27 +4,12 @@
 
 /* Hero Banner */
 .hero-banner {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
-  color: white;
-  padding: 100px 20px;
-  text-align: center;
-  position: relative;
+  width: 100%;
+  height: 500px;
   overflow: hidden;
 }
 
-.hero-banner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
- background: url("sandbox:/mnt/data/9ba956af-4485-4298-a0fe-6b0f132c5d1f.jpeg with this link what can get img' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2354001a'/%3E%3Cstop offset='50%25' stop-color='%23700025'/%3E%3Cstop offset='100%25' stop-color='%238b002f'/%3E%3C/linearGradient%3E%3Cpattern id='floral' x='0' y='0' width='400' height='400' patternUnits='userSpaceOnUse'%3E%3Cg fill='none' stroke='rgba(80,0,20,0.25)' stroke-width='3'%3E%3Cpath d='M50 200 C100 100 200 100 250 200 S350 300 300 350'/%3E%3Cpath d='M150 50 C200 150 250 150 300 50'/%3E%3Cpath d='M100 300 C150 250 200 250 250 300'/%3E%3C/g%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23bg)'/%3E%3Crect width='1600' height='900' fill='url(%23floral)'/%3E%3Cg fill='rgba(255,220,180,0.18)'%3E%3Ccircle cx='120' cy='100' r='18'/%3E%3Ccircle cx='1280' cy='260' r='22'/%3E%3Ccircle cx='1450' cy='760' r='16'/%3E%3Ccircle cx='260' cy='820' r='14'/%3E%3C/g%3E%3Cg fill='none' stroke='rgba(255,215,150,0.08)' stroke-width='2'%3E%3Cpath d='M100 120 C250 40 350 180 500 120 S750 180 900 120'/%3E%3Cpath d='M800 250 C950 170 1050 330 1200 250 S1450 330 1550 250'/%3E%3Cpath d='M150 720 C300 640 400 800 550 720 S800 800 950 720'/%3E%3C/g%3E%3C/svg%3E");
-background-size: cover;
-background-position: center;
-opacity: 0.3;
-  z-index: 1;
-}
+
 
 .hero-content {
   position: relative;
@@ -242,4 +227,10 @@ opacity: 0.3;
   .newsletter-form {
     flex-direction: column;
   }
+}
+.banner-img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
 }
