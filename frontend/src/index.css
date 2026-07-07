@@ -20,6 +20,10 @@ body {
   background-color: var(--light);
   color: var(--text);
   line-height: 1.6;
+  background-image:
+    linear-gradient(rgba(139, 21, 56, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 21, 56, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 button {

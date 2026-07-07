@@ -1,0 +1,137 @@
+.footer {
+  background: linear-gradient(135deg, #8B4A5A 0%, #2D5A52 100%);
+  color: white;
+  padding-top: 60px;
+  margin-top: 80px;
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #C4A86B;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.footer-section p {
+  line-height: 1.6;
+  color: #FFE4CC;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 12px;
+}
+
+.footer-section a {
+  color: #FFE4CC;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 0.95rem;
+}
+
+.footer-section a:hover {
+  color: #C4A86B;
+  padding-left: 5px;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(196, 168, 107, 0.2);
+  border-radius: 50%;
+  text-decoration: none;
+  color: #C4A86B;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.social-icon:hover {
+  background-color: #C4A86B;
+  color: #8B4A5A;
+  border-color: #FFE4CC;
+  transform: scale(1.1);
+}
+
+.footer-bottom {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 25px 20px;
+  text-align: center;
+  border-top: 2px solid rgba(196, 168, 107, 0.3);
+}
+
+.footer-bottom p {
+  color: #FFE4CC;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.payment-methods {
+  color: #C4A86B;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.payment-methods span {
+  margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .footer {
+    padding-top: 40px;
+    margin-top: 50px;
+  }
+
+  .footer-section h3 {
+    font-size: 1rem;
+  }
+
+  .footer-section p,
+  .footer-section a {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .footer-bottom {
+    padding: 15px 10px;
+  }
+}

@@ -4,6 +4,7 @@ import { productsAPI, cartAPI } from '../api/api';
 import ProductCard from '../components/ProductCard';
 import '../styles/home.css';
 
+
 export const HomePage = () => {
   const [latestSarees, setLatestSarees] = useState([]);
   const [bestSellers, setBestSellers] = useState([]);
@@ -29,32 +30,35 @@ export const HomePage = () => {
     fetchData();
   }, []);
 
-  return (
-    <div className="home-page">
-      {/* Hero Banner */}
-      <section className="hero-banner">
-     <img 
-      src="/images/banner.png" 
-      alt="Krishnaveni Looms Banner" 
-      className="banner-img" 
-     />
-     </section>
-
-      {/* Categories */}
+return (
+  <div className="home-page">
+      
       <section className="categories-section">
         <h2>Shop by Category</h2>
         <div className="categories-grid">
-          {['Silk Sarees', 'Cotton Sarees', 'Pattu Sarees', 'Fancy Sarees', 'Bridal Sarees', 'Daily Wear', 'Festival'].map(cat => (
-            <div 
-              key={cat} 
-              className="category-card"
-              onClick={() => navigate(`/products?category=${cat}`)}
-            >
-              <div className="category-image"></div>
-              <h3>{cat}</h3>
-            </div>
-          ))}
-        </div>
+          {(() => {
+            const cats = ['Silk Sarees', 'Cotton Sarees', 'Pattu Sarees', 'Fancy Sarees', 'Bridal Sarees', 'Daily Wear', 'Festival'];
+            const imgs = [
+              process.env.PUBLIC_URL + '/images/saree1.png.jpeg',
+              process.env.PUBLIC_URL + '/images/saree2.png.jpeg',
+              process.env.PUBLIC_URL + '/images/saree3.png.jpeg'
+            ];
+
+            return cats.map((cat, idx) => (
+              <div 
+                key={cat} 
+                className="category-card"
+                onClick={() => navigate(`/products?category=${cat}`)}
+              >
+                <div 
+                  className="category-image"
+                  style={{ backgroundImage: `url(${imgs[idx % imgs.length]})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+                />
+                <h3>{cat}</h3>
+              </div>
+            ));
+          })()}
+      </div>
       </section>
 
       {/* Latest Arrivals */}

@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { loadStripe } from '@stripe/stripe-js';
+import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { cartAPI, paymentAPI, productsAPI, ordersAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
+import StripePayment from '../components/StripePayment';
 import '../styles/checkout.css';
 
 export const Checkout = () => {
@@ -53,6 +56,35 @@ export const Checkout = () => {
   const handleAddressChange = (e) => {
     const { name, value } = e.target;
     setDeliveryAddress(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleStripePayment = async (paymentMethod) => {
+    setLoading(true);
+    try {
+      const total = calculateTotal();
+      
+      const { data } = await paymentAPI.processStripePayment({
+        amount: total,
+        paymentMethodId: paymentMethod.id,
+        items: cartItems,
+        deliveryAddress
+      });
+
+      if (data.success) {
+        await cartAPI.clear();
+        navigate('/order-success', { state: { orderId: data.orderId } });
+      } else {
+        alert('Payment failed: ' + (data.message || 'Please try again.'));
+      }
+    } catch (error) {
+      alert('Payment failed: ' + error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePaymentError = (errorMessage) => {
+    alert('Payment error: ' + errorMessage);
   };
 
   const handleCheckout = async () => {
@@ -155,7 +187,7 @@ export const Checkout = () => {
           <div className="section">
             <h2>Payment Method</h2>
             <div className="payment-options">
-              {['upi', 'card', 'netbanking', 'wallet', 'cod'].map(method => (
+              {['upi', 'stripe', 'netbanking', 'wallet', 'cod'].map(method => (
                 <label key={method} className="payment-option">
                   <input
                     type="radio"
@@ -163,10 +195,20 @@ export const Checkout = () => {
                     checked={paymentMethod === method}
                     onChange={(e) => setPaymentMethod(e.target.value)}
                   />
-                  <span>{method.toUpperCase()}</span>
+                  <span>{method === 'stripe' ? 'Credit/Debit Card (Stripe)' : method.toUpperCase()}</span>
                 </label>
               ))}
             </div>
+
+            {paymentMethod === 'stripe' && (
+              <div className="stripe-payment-section">
+                <StripePayment 
+                  amount={total}
+                  onPaymentSuccess={handleStripePayment}
+                  onPaymentError={handlePaymentError}
+                />
+              </div>
+            )}
           </div>
 
           {/* Coupon */}

@@ -1,0 +1,106 @@
+.banner-container {
+  width: 100%;
+  background-color: #fff7f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.banner-image {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .banner-image {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-image {
+    max-height: 120px;
+  }
+}
+
+/* Fade edges so white background of logo image doesn't show as a hard rectangle */
+.banner-image {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 8px;
+  /* soft radial mask to fade edges */
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* If the image still shows a white box (because image has heavy white pixels), consider replacing it with a transparent PNG or letting me remove the background image file for a perfect effect. */
+
+/* Watermark background text */
+.banner-container {
+  position: relative;
+}
+
+.banner-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.banner-bg-text .bg-title {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 96px;
+  color: rgba(139, 74, 90, 0.06);
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.banner-bg-text .bg-sub {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  color: rgba(196, 168, 107, 0.08);
+  margin-top: 6px;
+}
+
+.banner-image { z-index: 2; }
+
+/* watermark rendered as an <img> in Banner.js; keep navbar on top */
+.navbar { z-index: 1000; }
+
+/* Image-based watermark placed behind banner content */
+.banner-watermark {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 260px;
+  object-fit: contain;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .banner-bg-text .bg-title { font-size: 56px; }
+  .banner-bg-text .bg-sub { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+  .banner-bg-text .bg-title { font-size: 32px; }
+  .banner-bg-text .bg-sub { font-size: 12px; }
+}

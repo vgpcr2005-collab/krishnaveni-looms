@@ -3,6 +3,30 @@ import Product from '../models/Product.js';
 
 const router = express.Router();
 
+// Get latest arrivals (must be before /:id route)
+router.get('/arrivals/latest', async (req, res) => {
+  try {
+    const products = await Product.find({ isActive: true })
+      .sort({ createdAt: -1 })
+      .limit(8);
+    res.json(products);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching products', error: error.message });
+  }
+});
+
+// Get best sellers (must be before /:id route)
+router.get('/bestsellers/top', async (req, res) => {
+  try {
+    const products = await Product.find({ isActive: true })
+      .sort({ reviewCount: -1, rating: -1 })
+      .limit(8);
+    res.json(products);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching products', error: error.message });
+  }
+});
+
 // Get all products with filters
 router.get('/', async (req, res) => {
   try {
@@ -56,7 +80,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get product by ID
+// Get product by ID (must be after specific routes like /arrivals/latest)
 router.get('/:id', async (req, res) => {
   try {
     const product = await Product.findById(req.params.id);
@@ -66,30 +90,6 @@ router.get('/:id', async (req, res) => {
     res.json(product);
   } catch (error) {
     res.status(500).json({ message: 'Error fetching product', error: error.message });
-  }
-});
-
-// Get latest arrivals
-router.get('/arrivals/latest', async (req, res) => {
-  try {
-    const products = await Product.find({ isActive: true })
-      .sort({ createdAt: -1 })
-      .limit(8);
-    res.json(products);
-  } catch (error) {
-    res.status(500).json({ message: 'Error fetching products', error: error.message });
-  }
-});
-
-// Get best sellers
-router.get('/bestsellers/top', async (req, res) => {
-  try {
-    const products = await Product.find({ isActive: true })
-      .sort({ reviewCount: -1, rating: -1 })
-      .limit(8);
-    res.json(products);
-  } catch (error) {
-    res.status(500).json({ message: 'Error fetching products', error: error.message });
   }
 });
 

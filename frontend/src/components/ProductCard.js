@@ -10,10 +10,18 @@ const ProductCard = ({ product }) => {
     <Link to={`/product/${product._id}`} className="product-card-link">
       <div className="product-card">
         <div className="product-image-wrapper">
-          <img 
-            src={product.image}
+          <img
+            src={product.image || (process.env.PUBLIC_URL + '/images/saree1.png.jpeg')}
             alt={product.name}
             className="product-image"
+            loading="lazy"
+            onError={(e) => {
+              // If the product image URL is broken, fall back to local placeholder
+              console.warn('Product image failed to load, falling back:', e.target.src);
+              e.target.onerror = null;
+              e.target.src = process.env.PUBLIC_URL + '/images/saree1.png.jpeg';
+              e.target.style.objectFit = 'cover';
+            }}
           />
           {discount > 0 && (
             <div className="discount-badge">{discount}% OFF</div>

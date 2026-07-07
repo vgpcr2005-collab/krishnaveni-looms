@@ -1,4 +1,7 @@
 .App {
   min-height: 100vh;
-  background-color: #f8f8f8;
+  background:
+    radial-gradient(circle at top left, rgba(212, 175, 55, 0.08), transparent 24%),
+    linear-gradient(180deg, #fdf9f2 0%, #f7efe4 100%);
+  color: #2d1b14;
 }
